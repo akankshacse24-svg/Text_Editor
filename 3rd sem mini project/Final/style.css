@@ -1,0 +1,186 @@
+:root{
+  --bg: #f4f7fb;
+  --toolbar-bg: #ffffff;
+  --accent: #0b66ff;
+  --muted: #6b7280;
+  --tool-shadow: rgba(2,6,23,0.06);
+}
+
+/* reset basics */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:#111827;
+  display:flex;
+  justify-content:center;
+  padding:28px;
+}
+
+/* app */
+.app{
+  width:94%;
+  max-width:1200px;
+  box-shadow: 0 8px 30px rgba(15,23,42,0.08);
+  border-radius:8px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#fff,#fbfdff);
+}
+
+/* Menu bar */
+.menu-bar{
+  display:flex;
+  gap:8px;
+  padding:6px 12px;
+  background:var(--toolbar-bg);
+  border-bottom:1px solid rgba(15,23,42,0.04);
+  align-items:center;
+}
+
+.menu{ position:relative; user-select:none; }
+.menu-title{ padding:6px 10px; cursor:pointer; color:var(--muted); font-weight:600; }
+
+/* Dropdown styles */
+.dropdown{
+  position:absolute;
+  top:36px;
+  left:0;
+  min-width:240px;
+  background:#fff;
+  border-radius:6px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+  padding:10px;
+  display:none;
+  z-index:60;
+}
+
+.menu-item{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  border:none;
+  padding:8px 10px;
+  cursor:pointer;
+  border-radius:4px;
+  color:#111827;
+  font-size:14px;
+}
+
+.menu-item:hover{ background:#f3f4f6; }
+
+.small{ padding:6px; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; }
+
+.divider{ height:1px; background:rgba(15,23,42,0.06); margin:8px 0; }
+
+.menu-label{ display:block; font-size:12px; color:var(--muted); margin:6px 8px 3px; }
+.menu-select{ width:100%; padding:6px 8px; border-radius:6px; border:1px solid rgba(15,23,42,0.06); background:#fff; margin-bottom:8px; }
+.menu-color{ width:100%; padding:6px; height:36px; border-radius:6px; border:1px solid rgba(15,23,42,0.06); }
+
+/* Toolbar (hybrid-clean) */
+.toolbar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px;
+  background:transparent;
+}
+
+/* tool group */
+.group{ display:flex; gap:6px; align-items:center; }
+
+/* tool button */
+.tool{
+  border:none;
+  background:#fff;
+  width:40px;
+  height:36px;
+  padding:6px;
+  border-radius:6px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 2px 8px var(--tool-shadow);
+  transition:transform .08s ease, box-shadow .12s ease;
+}
+
+.tool .material-icons{ font-size:18px; color:var(--muted); }
+.tool:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(2,6,23,0.08); }
+.tool.active{ background:linear-gradient(90deg,#eef6ff,#f5fbff); box-shadow:0 10px 22px rgba(11,102,255,0.12); }
+
+.sep{ width:1px; height:36px; background:rgba(15,23,42,0.06); margin:0 6px; border-radius:2px; }
+
+/* select + color in toolbar */
+.tool-select{ padding:6px 8px; border-radius:6px; border:1px solid rgba(15,23,42,0.06); background:#fff; font-size:14px; height:36px; }
+.tool-color{ width:36px; height:36px; border-radius:6px; border:1px solid rgba(15,23,42,0.06); }
+
+/* Editor area */
+#editor{
+  width:100%;
+  height:650px; /* large editor */
+  padding:20px;
+  overflow-y: auto;
+  border:none;
+  resize:vertical;
+  font-size:16px;
+  line-height:1.6;
+  outline:none;
+  background:linear-gradient(180deg,#fff,#fbfdff);
+  font-family: Arial, sans-serif;
+}
+/*#editor:empty::before {
+  content: "Start typing...";
+  color: #888;
+  pointer-events: none;
+}*/
+
+
+/* status */
+.status{
+  padding:10px 14px;
+  font-size:13px;
+  color:var(--muted);
+  border-top:1px solid rgba(15,23,42,0.04);
+}
+
+/* small responsive */
+@media (max-width:860px){
+  .toolbar{ flex-wrap:wrap; gap:6px; padding:8px; }
+  #editor{ height:520px; }
+  .dropdown{ min-width:200px; }
+}
+
+.math-dropdown {
+  position: relative;
+}
+
+#mathToolbarBtn {
+  display: flex;
+  align-items: center;
+}
+
+.math-toolbar-menu {
+  display: none;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  background: white;
+  padding: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  z-index: 20;
+}
+
+.math-item {
+  padding: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.math-toolbar-menu.show {
+  display: grid;
+}

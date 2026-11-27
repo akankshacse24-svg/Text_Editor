@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Project — Basic Text Editor</title>
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Classic menu bar -->
+    <div class="menu-bar">
+      <div class="menu" id="fileMenuButton">
+        <span class="menu-title">File</span>
+        <div class="dropdown" id="fileMenu" role="menu" aria-hidden="true">
+          <button class="menu-item" id="newFile">New</button>
+          <button class="menu-item" id="openFile">Open...</button>
+          <div class="divider"></div>
+          <button class="menu-item" id="saveFile">Save</button>
+          <button class="menu-item" id="saveAsFile">Save As...</button>
+        </div>
+      </div>
+
+      <div class="menu" id="editMenuButton">
+        <span class="menu-title">Edit</span>
+        <div class="dropdown" id="editMenu" role="menu" aria-hidden="true">
+          <button class="menu-item" id="cutMenu">Cut</button>
+          <button class="menu-item" id="copyMenu">Copy</button>
+          <button class="menu-item" id="pasteMenu">Paste</button>
+          <div class="divider"></div>
+          <button class="menu-item" id="undoMenu">Undo</button>
+          <button class="menu-item" id="redoMenu">Redo</button>
+          <div class="divider"></div>
+
+          <label class="menu-label">Font family</label>
+          <select id="menuFontSelect" class="menu-select">
+            <option>Arial</option><option>Times New Roman</option><option>Georgia</option>
+            <option>Verdana</option><option>Courier New</option>
+          </select>
+
+          <label class="menu-label">Font size</label>
+          <select id="menuFontSize" class="menu-select">
+            <option value="32">Title (32px)</option>
+            <option value="28">Heading 1 (28px)</option>
+            <option value="24">Heading 2 (24px)</option>
+            <option value="20">Heading 3 (20px)</option>
+            <option value="18">Subheading (18px)</option>
+            <option value="16" selected>Normal (16px)</option>
+            <option value="14">Small (14px)</option>
+          </select>
+
+          <label class="menu-label">Color</label>
+          <input type="color" id="menuColor" class="menu-color" value="#000000">
+          <!--<hr>
+          <label>Insert Math Symbol</label>
+          <div class="math-grid">
+            <button class="math-item">+</button>
+            <button class="math-item">−</button>
+            <button class="math-item">×</button>
+            <button class="math-item">÷</button>
+            <button class="math-item">=</button>
+            <button class="math-item">≠</button>
+            <button class="math-item">≤</button>
+            <button class="math-item">≥</button>
+            <button class="math-item">√</button>
+            <button class="math-item">π</button>
+            <button class="math-item">∑</button>
+            <button class="math-item">∫</button>
+            <button class="math-item">∞</button>
+          </div>-->
+
+          <div class="menu-style-row">
+            <button class="menu-item small" id="menuBold" title="Bold"><span class="material-icons">format_bold</span></button>
+            <button class="menu-item small" id="menuItalic" title="Italic"><span class="material-icons">format_italic</span></button>
+            <button class="menu-item small" id="menuUnderline" title="Underline"><span class="material-icons">format_underline</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern hybrid toolbar (compact, grouped) -->
+    <div class="toolbar">
+
+      <!-- Group 1: File actions -->
+      <div class="group">
+        <button class="tool" id="tbNew" title="New"><span class="material-icons">note_add</span></button>
+        <button class="tool" id="tbOpen" title="Open"><span class="material-icons">folder_open</span></button>
+        <button class="tool" id="tbSave" title="Save"><span class="material-icons">save</span></button>
+        <button class="tool" id="tbSaveAs" title="Save As"><span class="material-icons">save_as</span></button>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Group 2: Clipboard -->
+      <div class="group">
+        <button class="tool" id="tbCut" title="Cut"><span class="material-icons">content_cut</span></button>
+        <button class="tool" id="tbCopy" title="Copy"><span class="material-icons">content_copy</span></button>
+        <button class="tool" id="tbPaste" title="Paste"><span class="material-icons">content_paste</span></button>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Group 3: Undo/Redo -->
+      <div class="group">
+        <button class="tool" id="tbUndo" title="Undo"><span class="material-icons">undo</span></button>
+        <button class="tool" id="tbRedo" title="Redo"><span class="material-icons">redo</span></button>
+      </div>
+
+           
+      <div class="sep"></div>
+
+      <!-- Group 4: Text style -->
+      <div class="group">
+        <button class="tool" id="tbBold" title="Bold"><span class="material-icons">format_bold</span></button>
+        <button class="tool" id="tbItalic" title="Italic"><span class="material-icons">format_italic</span></button>
+        <button class="tool" id="tbUnderline" title="Underline"><span class="material-icons">format_underline</span></button>
+      </div>
+
+      <div class="sep"></div>
+
+      <!-- Group 5: Font controls -->
+      <div class="group controls">
+        <select id="toolFont" class="tool-select" title="Font family">
+          <option>Arial</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option><option>Courier New</option>
+        </select>
+
+        <select id="toolFontSize" class="tool-select" title="Font size">
+          <option value="32">32px</option>
+          <option value="28">28px</option>
+          <option value="24">24px</option>
+          <option value="20">20px</option>
+          <option value="18">18px</option>
+          <option value="16" selected>16px</option>
+          <option value="14">14px</option>
+        </select>
+
+
+        <input type="color" id="toolColor" class="tool-color" title="Text color" value="#000000">
+      </div>
+      <div class="math-dropdown">
+  <button id="mathToolbarBtn">
+    <span class="material-icons">functions</span>
+    <span class="material-icons">arrow_drop_down</span>
+  </button>
+
+  <div class="math-toolbar-menu" id="mathToolbarMenu">
+    <button class="math-item">+</button>
+    <button class="math-item">−</button>
+    <button class="math-item">×</button>
+    <button class="math-item">÷</button>
+    <button class="math-item">=</button>
+    <button class="math-item">≠</button>
+    <button class="math-item">≤</button>
+    <button class="math-item">≥</button>
+    <button class="math-item">√</button>
+    <button class="math-item">π</button>
+    <button class="math-item">∑</button>
+    <button class="math-item">∫</button>
+    <button class="math-item">∞</button>
+  </div>
+</div>
+
+
+    </div>
+
+    <!-- Large editor area -->
+    <textarea id="editor" placeholder="Start typing..." contenteditable="True"></textarea>
+    <!--<div id = "editor" contenteditable="True"></div>-->
+
+    <!-- small footer / status -->
+    <div class="status">
+      <span id="statusText">No file</span>
+    </div>
+  </div>
+
+  <!-- Reference screenshot you uploaded (local path supplied) -->
+  <!-- The file path provided: /mnt/data/Screenshot 2025-11-23 112301.png -->
+  <!-- It's embedded here as a small reference (hidden by default). -->
+  <img id="reference-screenshot" src="/mnt/data/Screenshot 2025-11-23 112301.png" alt="toolbar reference" style="display:none;max-width:600px;margin:12px auto;">
+
+  <script src="script.js"></script>
+</body>
+</html>
